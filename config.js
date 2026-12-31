@@ -3,12 +3,12 @@
 // cover, song1, song2, jan, feb, mar, apr, may, jun, jul, aug, sep, oct, nov, dec
 // (.jpg .jpeg .png or .webp all work, e.g. jan.jpg)
 const CONFIG = {
-  title: ["HAPPY", "NEW YEAR"],
-  button: "tap to see your surprise",
+  title: ["HAPPY", "NEW YEAR", "AFSANA"],
+  button: "Click this Sana",
   songHeading: "Play the song",
-  youtube: "",   // paste any YouTube link here
-  wrapTitle: "2026 WRAP UP",
-  ending: "Here's to another year of us, and a lifetime of choosing each other",
+  youtube: "https://youtu.be/M9DC3RximkQ?si=FMHv-G7l4Xzzz6Tw",   // paste any YouTube link here
+  wrapTitle: "Survived 2026",
+  ending: "Wishing another year of us, and a thousand more of choosing each other",
   months: [
     { name: "January",   photo: "jan", text: "We started the year with no idea how many good memories were waiting for us." },
     { name: "February",  photo: "feb", text: "Little surprises, long conversations and so many silly smiles." },

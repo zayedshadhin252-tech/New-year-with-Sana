@@ -43,6 +43,16 @@ h2{font-family:'Dancing Script',cursive;font-size:clamp(46px,8vw,90px);margin-bo
 .ring{position:relative;width:min(92vw,600px);aspect-ratio:1}
 .ring .ph{position:absolute;width:23%;border-radius:32%;border:3px solid #fff}
 .ring p{position:absolute;inset:25%;border-radius:50%;background:#cfe8f3;border:6px dotted #fff;display:grid;place-items:center;text-align:center;padding:5%;font:600 clamp(16px,3.6vw,28px) 'Dancing Script',cursive}
+/* soft background */
+body::before{background:
+ radial-gradient(circle at 12% 18%,#ffc9dccc,#0000 38%),
+ radial-gradient(circle at 88% 12%,#d9c2ffcc,#0000 40%),
+ radial-gradient(circle at 80% 85%,#bfe6f5cc,#0000 42%),
+ radial-gradient(circle at 15% 88%,#ffe3a8cc,#0000 38%),
+ linear-gradient(90deg,#0000 31px,#d9d1bd80 32px) 0 0/32px 32px}
+.heart{position:fixed;bottom:-40px;z-index:-1;color:#c58be0;opacity:.45;pointer-events:none;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-115vh) rotate(25deg)}}
+@media(prefers-reduced-motion:reduce){.heart{display:none}}
 </style>
 </head>
 <body>
@@ -87,9 +97,17 @@ $('#wt').textContent = CONFIG.wrapTitle;
 $('.ring p').textContent = CONFIG.ending;
 document.querySelectorAll('[data-ph]').forEach(e => e.append(photo(e.dataset.ph)));
 
-const id = (CONFIG.youtube.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/) || [])[1];
-if (id) { const f = document.createElement('iframe'); f.src = 'https://www.youtube.com/embed/' + id; f.allow = 'autoplay; encrypted-media; fullscreen'; f.title = 'Our song'; $('.video').append(f); }
-else $('.video').textContent = 'Add your YouTube link in config.js';
+const song = new Audio(CONFIG.song);
+song.loop = true;
+song.preload = 'auto';
+const toggle = document.createElement('button');
+toggle.type = 'button';
+const label = () => toggle.textContent = song.paused ? '▶ Play our song' : '⏸ Pause';
+song.onplay = song.onpause = label;
+song.onerror = () => toggle.textContent = 'Add ' + CONFIG.song + ' next to index.html';
+toggle.onclick = () => song.paused ? song.play().catch(label) : song.pause();
+label();
+$('.video').append(toggle);
 
 function type(el, text){
   let n = 0;
@@ -111,7 +129,13 @@ CONFIG.circle.forEach((name, i) => {
   img.style.left = 38.5 + 38 * Math.cos(a) + '%'; img.style.top = 38.5 + 38 * Math.sin(a) + '%';
   $('.ring').append(img);
 });
-$('button').onclick = () => { $('#rest').style.display = 'block'; $('#songsec').scrollIntoView({behavior:'smooth'}); };
+$('button').onclick = () => { song.play().catch(() => {}); $('#rest').style.display = 'block'; $('#songsec').scrollIntoView({behavior:'smooth'}); };
+for (let i = 0; i < 18; i++) {
+  const s = document.createElement('span'), t = 10 + Math.random() * 10;
+  s.className = 'heart'; s.textContent = '♥';
+  s.style.cssText = `left:${Math.random() * 98}%;font-size:${14 + Math.random() * 22}px;animation-duration:${t}s;animation-delay:-${Math.random() * t}s`;
+  document.body.append(s);
+}
 </script>
 </body>
 </html>

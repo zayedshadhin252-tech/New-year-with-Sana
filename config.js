@@ -6,7 +6,7 @@ const CONFIG = {
   title: ["HAPPY", "NEW YEAR AFSANA"],
   button: "Click this, Sana",
   songHeading: "Play the song",
-  youtube: "https://youtu.be/M9DC3RximkQ?si=FMHv-G7l4Xzzz6Tw",
+  song: "song.mp3",
   wrapTitle: "Survived 2026",
   ending: "Wishing for another year of us, and a thousand more of choosing each other",
   months: [
